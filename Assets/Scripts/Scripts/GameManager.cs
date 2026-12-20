@@ -5,6 +5,7 @@ public class GameManager : MonoBehaviour
     public static GameManager Instance { get; private set; }
 
     [SerializeField] private float money;
+    [SerializeField] public StaminaController StaminaController;
     public float Money => money;
     public event Action<float> MoneyChanged;
 

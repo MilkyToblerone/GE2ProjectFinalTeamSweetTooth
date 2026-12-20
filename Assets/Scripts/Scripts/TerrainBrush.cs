@@ -5,6 +5,7 @@ public class TerrainBrush : MonoBehaviour
     [SerializeField] private float radius = 2f;
     [SerializeField] private float range = 50f;
     [SerializeField] private ObjectGrabber grabber;
+    [SerializeField] public float staminaCost = 15;
     public LayerMask layerMask;
 
     void Update()
@@ -21,10 +22,14 @@ public class TerrainBrush : MonoBehaviour
         if (!dig && !add)
             return;
 
-        if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, range, layerMask, QueryTriggerInteraction.Ignore))
+        if (Physics.Raycast(transform.position, transform.forward, out RaycastHit hit, range, layerMask, QueryTriggerInteraction.Ignore)
+        && GameManager.Instance.StaminaController.CanPerform(staminaCost))
         {
             if (hit.collider.GetComponentInParent<MarchingCubes>() == terrain)
+            {
                 terrain.ChangeGround(add, radius, hit.point);
+                GameManager.Instance.StaminaController.SpendStamina(staminaCost);
+            }
         }
     }
 }

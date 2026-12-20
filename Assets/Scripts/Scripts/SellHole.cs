@@ -8,10 +8,8 @@ public class SellHole : MonoBehaviour
     public CinemachineBasicMultiChannelPerlin shake;
     public AudioClip rockSound, grinderSound;
     AudioSource audioSource;
-    void Awake()
-    {
-        audioSource = GetComponent<AudioSource>();
-    }
+    public GameObject crusherSoundInstance;
+
     public void PlaySounds(AudioClip audioClip) // incase i add a sound manager which would probably not happen lol
     {
         
@@ -32,6 +30,8 @@ public class SellHole : MonoBehaviour
 
     private IEnumerator StartSellingRoutine(Collider collision)
     {
+        GameObject thisInstance = Instantiate(crusherSoundInstance);
+        audioSource = thisInstance.GetComponent<AudioSource>(); 
         audioSource.PlayOneShot(rockSound);
         audioSource.PlayOneShot(grinderSound);
 
@@ -45,6 +45,6 @@ public class SellHole : MonoBehaviour
         yield return new WaitForSeconds(3f);
 
         shake.AmplitudeGain = 0f;
-        audioSource.Stop();
+        Destroy(thisInstance);
     }
 }
