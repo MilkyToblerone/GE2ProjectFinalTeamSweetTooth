@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public class ChunkValue : MonoBehaviour
+public class ChunkValue : MonoBehaviour , IInteractable
 {
     public float priceValue;
     private bool isSold;
@@ -9,6 +9,12 @@ public class ChunkValue : MonoBehaviour
     public void GiveValue(float side)
     {
         priceValue = Mathf.Round(side*side * 100f) / 100f;
+    }
+
+    public void Interact()
+    {
+        GameManager.Instance.objectGrabber.HandleDrop(GetComponent<Rigidbody>());
+        
     }
 
     public void SellDebris()

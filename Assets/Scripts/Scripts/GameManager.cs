@@ -6,6 +6,7 @@ public class GameManager : MonoBehaviour
 
     [SerializeField] private float money;
     [SerializeField] public StaminaController StaminaController;
+    public ObjectGrabber objectGrabber;
     public float Money => money;
     public event Action<float> MoneyChanged;
 

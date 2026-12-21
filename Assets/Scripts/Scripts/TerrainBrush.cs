@@ -13,7 +13,7 @@ public class TerrainBrush : MonoBehaviour
         if (Cursor.lockState != CursorLockMode.Locked)
             return;
 
-        if (grabber != null && grabber.BlocksClicks)
+        if (grabber != null && grabber.isFull)
             return;
 
         bool dig = Input.GetMouseButtonDown(0);
