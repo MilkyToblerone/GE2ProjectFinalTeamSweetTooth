@@ -3,7 +3,7 @@ using UnityEngine;
 public class InteractManager : MonoBehaviour
 {
     [SerializeField] private KeyCode interactKey = KeyCode.E;
-    [SerializeField] private float interactRange = 4f;
+    [SerializeField] public float interactRange = 4f;
 
     
 

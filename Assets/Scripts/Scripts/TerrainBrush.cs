@@ -2,8 +2,8 @@ using UnityEngine;
 public class TerrainBrush : MonoBehaviour
 {
     [SerializeField] private MarchingCubes terrain;
-    [SerializeField] private float radius = 2f;
-    [SerializeField] private float range = 50f;
+    [SerializeField] public float radius = 2f;
+    [SerializeField] public float range = 10f;
     [SerializeField] private ObjectGrabber grabber;
     [SerializeField] public float staminaCost = 15;
     public LayerMask layerMask;

@@ -58,7 +58,11 @@ public class FPSController : MonoBehaviour
         float x = Input.GetAxisRaw("Horizontal");
         float z = Input.GetAxisRaw("Vertical");
 
-        Vector3 input = camera.transform.right * x + camera.transform.forward * z;
+        Quaternion yaw = Quaternion.Euler(0f, camera.transform.eulerAngles.y, 0f);
+        Vector3 forward = yaw * Vector3.forward;
+        Vector3 right = yaw * Vector3.right;
+
+        Vector3 input = right * x + forward * z;
         if (input.sqrMagnitude > 1f)
             input.Normalize();
 

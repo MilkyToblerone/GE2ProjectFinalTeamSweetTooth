@@ -1,10 +1,9 @@
 using UnityEngine;
 public class ObjectGrabber : MonoBehaviour
 {
-    [SerializeField] private float grabRange = 4f;
     [SerializeField] private float holdDistance = 2f;
     [SerializeField] private float followStrength = 15f;
-    [SerializeField] private float throwSpeed = 25f;
+    [SerializeField] public float throwSpeed = 25f;
 
 
     private Rigidbody held;
@@ -37,7 +36,7 @@ public class ObjectGrabber : MonoBehaviour
 
         Vector3 target = transform.position + transform.forward * (holdDistance + heldExtraDistance);
         Vector3 toTarget = target - held.position;
-        if (toTarget.magnitude > grabRange)
+        if (toTarget.magnitude > GetComponent<InteractManager>().interactRange)
         {
             Release();
             return;
