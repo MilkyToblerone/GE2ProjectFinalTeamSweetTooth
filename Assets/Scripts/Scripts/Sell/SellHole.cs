@@ -6,6 +6,7 @@ using UnityEngine;
 public class SellHole : MonoBehaviour
 {
     public bool isWorthy;
+    public bool isMute;
     public float timeToRespawn;
     public TextMeshProUGUI TopText,BottomText,FinishTop,FinishBottom;
     public GameObject sellParticles,deathScreen,respawnPoint;
@@ -40,8 +41,11 @@ public class SellHole : MonoBehaviour
     {
         GameObject thisInstance = Instantiate(crusherSoundInstance);
         audioSource = thisInstance.GetComponent<AudioSource>();
-        audioSource.PlayOneShot(rockSound);
-        audioSource.PlayOneShot(grinderSound);
+        if (!isMute)
+        {
+            audioSource.PlayOneShot(rockSound);
+            audioSource.PlayOneShot(grinderSound);
+        }
 
         shake.AmplitudeGain = 2f;
         Instantiate(sellParticles, transform.position, Quaternion.Euler(-90, 0, 0));
@@ -62,7 +66,7 @@ public class SellHole : MonoBehaviour
             GameObject thisInstance = Instantiate(crusherSoundInstance);
             audioSource = thisInstance.GetComponent<AudioSource>();
             audioSource.PlayOneShot(screamSound);
-            audioSource.PlayOneShot(grinderSound);
+            if (!isMute) audioSource.PlayOneShot(grinderSound);
             deathScreen.SetActive(true);
             SetAlpha(TopText, 0f);
             SetAlpha(BottomText, 0f);
@@ -93,7 +97,7 @@ public class SellHole : MonoBehaviour
             GameObject thisInstance = Instantiate(crusherSoundInstance);
             audioSource = thisInstance.GetComponent<AudioSource>();
             audioSource.PlayOneShot(angelic);
-            audioSource.PlayOneShot(grinderSound);
+            if (!isMute) audioSource.PlayOneShot(grinderSound);
             deathScreen.SetActive(true);
             float timer = 0;
             float half = timeToRespawn / 2f;
