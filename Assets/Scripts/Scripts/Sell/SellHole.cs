@@ -39,25 +39,29 @@ public class SellHole : MonoBehaviour
 
     private IEnumerator StartSellingRoutine(Collider collision)
     {
-        GameObject thisInstance = Instantiate(crusherSoundInstance);
-        audioSource = thisInstance.GetComponent<AudioSource>();
-        if (!isMute)
+        if (!collision.gameObject.GetComponent<ChunkValue>().isSold)
         {
-            audioSource.PlayOneShot(rockSound);
-            audioSource.PlayOneShot(grinderSound);
+            collision.gameObject.GetComponent<ChunkValue>().isSold = true;
+            GameObject thisInstance = Instantiate(crusherSoundInstance);
+            audioSource = thisInstance.GetComponent<AudioSource>();
+            if (!isMute)
+            {
+                audioSource.PlayOneShot(rockSound);
+                audioSource.PlayOneShot(grinderSound);
+            }
+
+            shake.AmplitudeGain = 2f;
+            Instantiate(sellParticles, transform.position, Quaternion.Euler(-90, 0, 0));
+
+            yield return new WaitForSeconds(2f);
+
+            collision.gameObject.GetComponent<ChunkValue>().SellDebris();
+
+            yield return new WaitForSeconds(3f);
+
+            shake.AmplitudeGain = 0f;
+            Destroy(thisInstance);
         }
-
-        shake.AmplitudeGain = 2f;
-        Instantiate(sellParticles, transform.position, Quaternion.Euler(-90, 0, 0));
-
-        yield return new WaitForSeconds(2f);
-
-        collision.gameObject.GetComponent<ChunkValue>().SellDebris();
-
-        yield return new WaitForSeconds(3f);
-
-        shake.AmplitudeGain = 0f;
-        Destroy(thisInstance);
     }
     private IEnumerator StartDeathRoutine(float timeToRespawn)
     {

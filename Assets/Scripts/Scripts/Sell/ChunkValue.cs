@@ -4,7 +4,7 @@ using UnityEngine;
 public class ChunkValue : MonoBehaviour , IInteractable
 {
     public float priceValue;
-    private bool isSold;
+    public bool isSold;
 
     public void GiveValue(float side)
     {
@@ -19,10 +19,6 @@ public class ChunkValue : MonoBehaviour , IInteractable
 
     public void SellDebris()
     {
-        if (isSold)
-            return;
-
-        isSold = true;
         if (GameManager.Instance != null)
             GameManager.Instance.AddMoney(priceValue);
         Destroy(gameObject);
